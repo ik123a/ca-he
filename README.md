@@ -9,7 +9,7 @@ An advanced, high-performance cryptographic system that combines homomorphic enc
 * **Microscopic Storage:** Public/Secret keys are **1,000,000x smaller** than standard LWE keys (14 bytes vs. 20 MB).
 * **Minimal Expansion:** Ciphertext size is reduced **1,250x** compared to TFHE-rs (16 bytes vs. 20 KB), completely resolving the database bloat issues of traditional FHE.
 * **Quantum-Resilient Design:** Replaces polynomial algebra with chaotic, non-periodic CA diffusion. The search space complexity of the 2D Moore neighborhood ($1.7 \times 10^{156}$ keys) is computationally secure against quantum and classical brute-force.
-* **NIST-Verified Randomness:** Ciphertext outputs successfully pass the NIST SP 800-22 statistical test suite (Frequency, Runs, and Autocorrelation tests), proving cryptographic security indistinguishable from random noise.
+* **Statistical experiments:** The results report records selected randomness checks. Passing statistical tests does not establish cryptographic security; this research prototype is not suitable for protecting sensitive data.
 * **On-Chain Solidity Verifier:** A gas-optimized Ethereum smart contract registry that allows miners to prove and register discovered nonlinear homomorphic rules via deterministic row-wise simulations.
 
 ---
@@ -170,7 +170,7 @@ Open `http://localhost:8000` in your browser to interact with the dashboard.
 ### 3. Execute python unit tests
 Verify that the ctypes bindings and roundtrip/homomorphic operations function correctly:
 ```bash
-python tests/test_bindings.py
+python -m unittest discover -s tests -v
 ```
 
 ### 4. Run Benchmarks and Security Analysis
